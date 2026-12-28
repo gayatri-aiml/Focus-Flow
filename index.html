@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FocusFlow — Plan Smart. Study Better. A modern 3D glassmorphism student productivity workspace with tasks, study planner, focus timer, progress analytics, and notes." />
+  <meta name="theme-color" content="#080d1e" />
+  <title>FocusFlow — Plan Smart. Study Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M20 20h24v7H28v6h13v7H28v10h-8V20z' fill='white'/%3E%3Ccircle cx='44' cy='45' r='5' fill='%23080d1e' fill-opacity='0.35'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Futuristic Launch Reveal (non-blocking, auto-fades quickly) -->
+  <div class="app-intro" id="app-intro" aria-hidden="true">
+    <div class="intro-core">
+      <div class="intro-ring"></div>
+      <div class="intro-logo">
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="introGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7c3aed" />
+              <stop offset="0.5" stop-color="#3b82f6" />
+              <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <rect width="36" height="36" rx="11" fill="url(#introGrad)" />
+          <path d="M11.5 10.5H24.5V14.8H16.2V18.2H22.8V22.4H16.2V26.5H11.5V10.5Z" fill="#ffffff" />
+          <circle cx="24.2" cy="24.8" r="2.8" fill="#080d1e" fill-opacity="0.32" />
+        </svg>
+      </div>
+      <span class="intro-label">FocusFlow</span>
+    </div>
+  </div>
+
+  <!-- Mouse-Following Volumetric Spotlight Aura -->
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Ambient 3D Gradient & Three.js Particle Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-lavender"></div>
+    <canvas id="ff-ambient-3d" class="ambient-3d-canvas"></canvas>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Primary Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <button class="brand-btn" data-nav="dashboard" aria-label="FocusFlow home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#7c3aed" />
+                  <stop offset="0.55" stop-color="#c4b5fd" />
+                  <stop offset="1" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="11" fill="url(#logoGrad)" />
+              <path d="M11.5 10.5H24.5V14.8H16.2V18.2H22.8V22.4H16.2V26.5H11.5V10.5Z" fill="#ffffff" />
+              <circle cx="24.2" cy="24.8" r="2.8" fill="#080d1e" fill-opacity="0.32" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>FocusFlow</strong>
+            <small>Plan Smart. Study Better.</small>
+          </span>
+        </button>
+        <button class="icon-btn sidebar-close-btn" id="sidebar-close" aria-label="Close navigation menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace sections">
+        <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+        <button class="nav-item is-active" data-nav="dashboard" aria-current="page">
+          <span class="nav-icon" data-icon="grid"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-nav="tasks">
+          <span class="nav-icon" data-icon="check-square"></span>
+          <span class="nav-label">Task Manager</span>
+          <span class="nav-badge" id="badge-pending-tasks" aria-label="Pending tasks">0</span>
+        </button>
+        <button class="nav-item" data-nav="planner">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">Study Planner</span>
+        </button>
+        <button class="nav-item" data-nav="timer">
+          <span class="nav-icon" data-icon="timer"></span>
+          <span class="nav-label">Focus Timer</span>
+          <span class="nav-live-dot" id="sidebar-timer-dot" hidden aria-label="Timer running"></span>
+        </button>
+        <button class="nav-item" data-nav="progress">
+          <span class="nav-icon" data-icon="chart"></span>
+          <span class="nav-label">Progress Tracker</span>
+        </button>
+        <button class="nav-item" data-nav="notes">
+          <span class="nav-icon" data-icon="note"></span>
+          <span class="nav-label">Study Notes</span>
+          <span class="nav-badge nav-badge-subtle" id="badge-notes-count" aria-label="Saved notes">0</span>
+        </button>
+      </nav>
+
+      <!-- Mini Daily Goal Card inside Sidebar -->
+      <div class="sidebar-goal-card glass-subtle">
+        <div class="sidebar-goal-top">
+          <span class="sidebar-goal-title">Daily Focus Goal</span>
+          <span class="sidebar-goal-value" id="sidebar-goal-value">0 / 120m</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Daily focus goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-goal-track">
+          <div class="progress-fill" id="sidebar-goal-fill" style="width: 0%"></div>
+        </div>
+        <p class="sidebar-goal-meta" id="sidebar-goal-meta">Start a 25-min session to build momentum.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn" id="open-settings-btn" aria-label="Open workspace settings">
+          <span data-icon="sliders"></span>
+          <span>Preferences</span>
+        </button>
+        <button class="sidebar-action-btn" id="sidebar-theme-btn" aria-label="Toggle dark or light theme">
+          <span data-icon="sun" id="sidebar-theme-icon"></span>
+          <span id="sidebar-theme-label">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-heading">
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <div class="topbar-meta-row">
+              <p class="topbar-subtitle" id="topbar-date">Loading date...</p>
+              <span class="live-clock-chip" id="live-clock" aria-label="Current time">--:--:--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="timer-pill" id="topbar-timer-pill" data-nav="timer" hidden aria-label="Active focus timer">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="topbar-timer-text">25:00</span>
+          </button>
+
+          <button class="icon-btn theme-toggle-btn" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme (Alt+T)">
+            <span data-icon="sun" id="topbar-theme-icon"></span>
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="quick-add-task-btn" aria-label="Add new task">
+            <span data-icon="plus"></span>
+            <span class="btn-label-desktop">New Task</span>
+          </button>
+
+          <button class="avatar-btn" id="profile-btn" aria-label="Edit student profile and preferences" title="Profile & Preferences">
+            <span id="profile-initials">FF</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-root" class="view-root" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+    <button class="bottom-nav-item is-active" data-nav="dashboard" aria-label="Dashboard">
+      <span data-icon="grid"></span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="tasks" aria-label="Tasks">
+      <span data-icon="check-square"></span>
+      <span>Tasks</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="planner" aria-label="Planner">
+      <span data-icon="calendar"></span>
+      <span>Planner</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="timer" aria-label="Timer">
+      <span data-icon="timer"></span>
+      <span>Focus</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="notes" aria-label="Notes">
+      <span data-icon="note"></span>
+      <span>Notes</span>
+    </button>
+  </nav>
+
+  <!-- Accessible Glass Modal Container -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card glass-panel" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Modal Title</h2>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating 3D Holographic Productivity Companion (Nova) -->
+  <div class="nova-dock" id="nova-dock">
+    <div class="nova-popover glass-panel" id="nova-popover" role="dialog" aria-label="Nova study companion" hidden>
+      <div class="nova-popover-head">
+        <div>
+          <strong>Nova · Study Guide</strong>
+          <small id="nova-status">Online · Ready to help</small>
+        </div>
+        <button type="button" class="icon-btn icon-btn-ghost" id="nova-close-btn" aria-label="Close companion panel">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <p class="nova-tip" id="nova-tip">Tip: Start a 25-minute Focus session to light up your Focus Mode atmosphere.</p>
+      <div class="nova-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="nova-focus-btn">Start Focus</button>
+        <button type="button" class="btn btn-glass btn-sm" id="nova-task-btn">New Task</button>
+        <button type="button" class="btn btn-glass btn-sm" id="nova-notes-btn">Notes</button>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="nova-fab"
+      id="nova-fab"
+      aria-label="Open Nova 3D study companion"
+      aria-expanded="false"
+      aria-controls="nova-popover"
+      title="Ask Nova for a quick study boost"
+    >
+      <span class="nova-fab-ring" aria-hidden="true"></span>
+      <span id="nova-3d-host" class="nova-3d-host" aria-hidden="true">
+        <span class="nova-fallback-orb"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Classic Script Ordering (works on both file:// and HTTP servers) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/views.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
