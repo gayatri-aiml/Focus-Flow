@@ -90,12 +90,12 @@
         <svg viewBox="0 0 ${width} ${height}" class="svg-chart" role="img" aria-label="Focus activity over the last 7 days">
           <defs>
             <linearGradient id="ffBarDefault" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#a78bfa" />
-              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.72" />
+              <stop offset="0%" stop-color="#d4d4d4" />
+              <stop offset="100%" stop-color="#737373" stop-opacity="0.72" />
             </linearGradient>
             <linearGradient id="ffBarToday" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22d3ee" />
-              <stop offset="100%" stop-color="#7c3aed" />
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#737373" />
             </linearGradient>
           </defs>
           ${gridLines.join('')}
@@ -204,9 +204,9 @@
         <svg viewBox="0 0 ${s} ${s}">
           <defs>
             <linearGradient id="ffRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#22d3ee" />
-              <stop offset="55%" stop-color="#a78bfa" />
-              <stop offset="100%" stop-color="#7c3aed" />
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#a3a3a3" />
+              <stop offset="100%" stop-color="#737373" />
             </linearGradient>
           </defs>
           <circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke-width="${sw}" class="mini-ring-track" />

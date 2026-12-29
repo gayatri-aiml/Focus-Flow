@@ -45,13 +45,13 @@
         <svg class="scene-orbit" viewBox="0 0 320 260" fill="none">
           <defs>
             <linearGradient id="orbitGradA" x1="0" y1="0" x2="320" y2="260" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9" />
-              <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.9" />
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#bfbfbf" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#737373" stop-opacity="0.9" />
             </linearGradient>
           </defs>
           <ellipse cx="160" cy="130" rx="132" ry="62" stroke="url(#orbitGradA)" stroke-width="1.6" stroke-dasharray="10 8" transform="rotate(-16 160 130)" opacity="0.7" />
-          <ellipse cx="160" cy="130" rx="108" ry="48" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.2" transform="rotate(22 160 130)" />
+          <ellipse cx="160" cy="130" rx="108" ry="48" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2" transform="rotate(22 160 130)" />
         </svg>
 
         <!-- Main Frosted 3D Glass Card -->
@@ -67,8 +67,8 @@
               <svg viewBox="0 0 72 72">
                 <defs>
                   <linearGradient id="prismRingG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#22d3ee" />
-                    <stop offset="100%" stop-color="#7c3aed" />
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#737373" />
                   </linearGradient>
                 </defs>
                 <circle cx="36" cy="36" r="28" fill="none" stroke="rgba(196,181,253,0.18)" stroke-width="7" />
@@ -422,17 +422,17 @@
                 <svg viewBox="0 0 100 100" class="holo-clock-svg">
                   <defs>
                     <linearGradient id="holoClockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#22d3ee" />
-                      <stop offset="50%" stop-color="#3b82f6" />
-                      <stop offset="100%" stop-color="#7c3aed" />
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="50%" stop-color="#a3a3a3" />
+                      <stop offset="100%" stop-color="#737373" />
                     </linearGradient>
                   </defs>
                   <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(196,181,253,0.18)" stroke-width="2" stroke-dasharray="3 5" />
                   <circle cx="50" cy="50" r="39" fill="none" stroke="url(#holoClockGrad)" stroke-width="1.8" opacity="0.7" />
-                  <line id="holo-hand-hour" x1="50" y1="50" x2="50" y2="28" stroke="#c4b5fd" stroke-width="3.2" stroke-linecap="round" />
+                  <line id="holo-hand-hour" x1="50" y1="50" x2="50" y2="28" stroke="#d4d4d4" stroke-width="3.2" stroke-linecap="round" />
                   <line id="holo-hand-min" x1="50" y1="50" x2="50" y2="20" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
-                  <line id="holo-hand-sec" x1="50" y1="52" x2="50" y2="15" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round" />
-                  <circle cx="50" cy="50" r="3.4" fill="#22d3ee" />
+                  <line id="holo-hand-sec" x1="50" y1="52" x2="50" y2="15" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+                  <circle cx="50" cy="50" r="3.4" fill="#ffffff" />
                 </svg>
               </div>
               <div class="holo-clock-meta">
@@ -871,9 +871,9 @@
               <svg class="timer-svg" viewBox="0 0 280 280" aria-hidden="true">
                 <defs>
                   <linearGradient id="timerRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#22d3ee" />
-                    <stop offset="50%" stop-color="#c4b5fd" />
-                    <stop offset="100%" stop-color="#7c3aed" />
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="50%" stop-color="#d4d4d4" />
+                    <stop offset="100%" stop-color="#737373" />
                   </linearGradient>
                   <filter id="timerGlow" x="-20%" y="-20%" width="140%" height="140%">
                     <feGaussianBlur stdDeviation="5" result="blur" />

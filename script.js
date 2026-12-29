@@ -85,8 +85,6 @@
     profileInitials: document.getElementById('profile-initials'),
     themeToggle: document.getElementById('theme-toggle'),
     topbarThemeIcon: document.getElementById('topbar-theme-icon'),
-    sidebarThemeIcon: document.getElementById('sidebar-theme-icon'),
-    sidebarThemeLabel: document.getElementById('sidebar-theme-label'),
     modalBackdrop: document.getElementById('modal-backdrop'),
     modalTitle: document.getElementById('modal-title'),
     modalBody: document.getElementById('modal-body'),
@@ -156,14 +154,12 @@
     dom.root.setAttribute('data-theme', state.theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', state.theme === 'light' ? '#eef2ff' : '#080d1e');
+      metaTheme.setAttribute('content', state.theme === 'light' ? '#f5f5f5' : '#050505');
     }
 
     const isLight = state.theme === 'light';
     const nextIcon = isLight ? icon('moon') : icon('sun');
     if (dom.topbarThemeIcon) dom.topbarThemeIcon.innerHTML = nextIcon;
-    if (dom.sidebarThemeIcon) dom.sidebarThemeIcon.innerHTML = nextIcon;
-    if (dom.sidebarThemeLabel) dom.sidebarThemeLabel.textContent = isLight ? 'Dark Mode' : 'Light Mode';
     if (dom.themeToggle) {
       dom.themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     }
@@ -677,7 +673,7 @@
       <h3 class="settings-section-title">Manage Subjects</h3>
       <form id="add-subject-form" class="subject-add-row" autocomplete="off">
         <input id="new-subject-name" type="text" class="input" placeholder="Add subject (e.g., Biology)" maxlength="32" required />
-        <input id="new-subject-color" type="color" class="subject-color-input" value="#22d3ee" aria-label="Choose subject color" />
+        <input id="new-subject-color" type="color" class="subject-color-input" value="#737373" aria-label="Choose subject color" />
         <button type="submit" class="btn btn-glass btn-sm">Add</button>
       </form>
       <div class="subject-chip-list" id="settings-subject-list">
@@ -729,7 +725,7 @@
         state.subjects.push({
           id: createId('sub'),
           name,
-          color: colorInput.value || '#a78bfa'
+          color: colorInput.value || '#737373'
         });
         persist();
         updateChrome();
@@ -1173,12 +1169,10 @@
 
   /* ---------------- Static Shell Controls ---------------- */
   document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
-  document.getElementById('sidebar-theme-btn').addEventListener('click', toggleTheme);
   document.getElementById('quick-add-task-btn').addEventListener('click', () => openTaskModal());
   document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
   document.getElementById('profile-btn').addEventListener('click', openSettingsModal);
   document.getElementById('mobile-menu-btn').addEventListener('click', () => setMobileSidebar(true));
-  document.getElementById('sidebar-close').addEventListener('click', () => setMobileSidebar(false));
   dom.sidebarOverlay.addEventListener('click', () => setMobileSidebar(false));
   dom.modalCloseBtn.addEventListener('click', closeModal);
   dom.modalBackdrop.addEventListener('click', (e) => {
