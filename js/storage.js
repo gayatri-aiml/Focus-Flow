@@ -11,11 +11,11 @@
   const STORAGE_KEY = 'focusflow_state_v1';
 
   const DEFAULT_SUBJECTS = [
-    { id: 'sub_cs', name: 'Computer Science', color: '#22d3ee' },
-    { id: 'sub_math', name: 'Mathematics', color: '#a78bfa' },
-    { id: 'sub_phys', name: 'Physics', color: '#7c3aed' },
-    { id: 'sub_lit', name: 'Literature', color: '#38bdf8' },
-    { id: 'sub_design', name: 'UI/UX Design', color: '#c4b5fd' }
+    { id: 'sub_cs', name: 'Computer Science', color: '#171717' },
+    { id: 'sub_math', name: 'Mathematics', color: '#404040' },
+    { id: 'sub_phys', name: 'Physics', color: '#737373' },
+    { id: 'sub_lit', name: 'Literature', color: '#a3a3a3' },
+    { id: 'sub_design', name: 'UI/UX Design', color: '#d4d4d4' }
   ];
 
   function createSeedState() {
@@ -223,7 +223,7 @@
   function getSubject(state, subjectId) {
     return (
       state.subjects.find((s) => s.id === subjectId) ||
-      { id: 'general', name: 'General', color: '#c4b5fd' }
+      { id: 'general', name: 'General', color: '#737373' }
     );
   }
 

@@ -138,9 +138,7 @@
   }
 
   function getGreeting(name) {
-    const hour = new Date().getHours();
-    const label = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    return name ? `${label}, ${name}` : label;
+    return name ? `Welcome back, ${name}` : 'Welcome back';
   }
 
   function getInitials(name) {

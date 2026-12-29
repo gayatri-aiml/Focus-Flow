@@ -104,24 +104,24 @@
   function themePalette(theme) {
     if (theme === 'light') {
       return {
-        purple: 0x6d28d9,
-        electric: 0x2563eb,
-        cyan: 0x0891b2,
-        lavender: 0x8b5cf6,
+        purple: 0x111111,
+        electric: 0x404040,
+        cyan: 0x171717,
+        lavender: 0x737373,
         particleOpacity: 0.42,
         wireOpacity: 0.14,
-        coreEmissive: 0x4f46e5,
+        coreEmissive: 0x404040,
         coreIntensity: 0.32
       };
     }
     return {
-      purple: 0x7c3aed,
-      electric: 0x3b82f6,
-      cyan: 0x22d3ee,
-      lavender: 0xc4b5fd,
+      purple: 0x737373,
+      electric: 0xa3a3a3,
+      cyan: 0xffffff,
+      lavender: 0xd4d4d4,
       particleOpacity: 0.72,
       wireOpacity: 0.2,
-      coreEmissive: 0x5b21b6,
+      coreEmissive: 0x404040,
       coreIntensity: 0.58
     };
   }
@@ -135,8 +135,8 @@
     const g = c.getContext('2d');
     const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
     grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.32, 'rgba(196,181,253,0.85)');
-    grad.addColorStop(0.68, 'rgba(34,211,238,0.28)');
+    grad.addColorStop(0.32, 'rgba(212,212,212,0.85)');
+    grad.addColorStop(0.68, 'rgba(255,255,255,0.28)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, 64, 64);
@@ -178,10 +178,10 @@
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const colorPool = [
-      new THREE.Color(0x22d3ee),
-      new THREE.Color(0xc4b5fd),
-      new THREE.Color(0x7c3aed),
-      new THREE.Color(0x3b82f6)
+      new THREE.Color(0xffffff),
+      new THREE.Color(0xd4d4d4),
+      new THREE.Color(0x737373),
+      new THREE.Color(0xa3a3a3)
     ];
 
     for (let i = 0; i < count; i += 1) {
@@ -324,15 +324,15 @@
 
     // Cinematic 3-point spatial lighting
     scene.add(new THREE.AmbientLight(0xbec8ff, 0.78));
-    const keyLight = new THREE.PointLight(0x22d3ee, 2.7, 26);
+    const keyLight = new THREE.PointLight(0xffffff, 2.7, 26);
     keyLight.position.set(5, 4.2, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x7c3aed, 3.0, 28);
+    const rimLight = new THREE.PointLight(0x737373, 3.0, 28);
     rimLight.position.set(-5.2, -2.8, 4);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0x3b82f6, 1.9, 20);
+    const fillLight = new THREE.PointLight(0xa3a3a3, 1.9, 20);
     fillLight.position.set(0, 5.5, -2.5);
     scene.add(fillLight);
 
@@ -380,9 +380,9 @@
 
     // Triple Orbital Rings
     const ringConfigs = [
-      { radius: 2.15, tube: 0.022, color: 0x22d3ee, rx: Math.PI * 0.42, ry: -0.28, opacity: 0.78 },
-      { radius: 2.68, tube: 0.018, color: 0xc4b5fd, rx: Math.PI * 0.54, ry: 0.34, opacity: 0.58 },
-      { radius: 3.12, tube: 0.014, color: 0x3b82f6, rx: Math.PI * 0.38, ry: 0.52, opacity: 0.44 }
+      { radius: 2.15, tube: 0.022, color: 0xffffff, rx: Math.PI * 0.42, ry: -0.28, opacity: 0.78 },
+      { radius: 2.68, tube: 0.018, color: 0xd4d4d4, rx: Math.PI * 0.54, ry: 0.34, opacity: 0.58 },
+      { radius: 3.12, tube: 0.014, color: 0xa3a3a3, rx: Math.PI * 0.38, ry: 0.52, opacity: 0.44 }
     ];
     const ringMeshes = [];
     ringConfigs.forEach((rc) => {
@@ -406,7 +406,7 @@
         label: 'Tasks',
         detail: `${stats.pendingTasks ?? 0} active`,
         nav: 'tasks',
-        color: 0x22d3ee,
+        color: 0xffffff,
         radius: 2.15,
         size: 0.29,
         speed: 0.52,
@@ -419,7 +419,7 @@
         label: 'Goals',
         detail: `${stats.goalPct ?? 0}% today`,
         nav: 'progress',
-        color: 0xa78bfa,
+        color: 0xa3a3a3,
         radius: 2.68,
         size: 0.26,
         speed: -0.38,
@@ -432,7 +432,7 @@
         label: 'Focus',
         detail: `${stats.focusToday ?? 0}m logged`,
         nav: 'timer',
-        color: 0xc4b5fd,
+        color: 0xd4d4d4,
         radius: 2.38,
         size: 0.24,
         speed: 0.44,
@@ -445,7 +445,7 @@
         label: 'Progress',
         detail: `${stats.completionPct ?? 0}% done`,
         nav: 'progress',
-        color: 0x3b82f6,
+        color: 0xa3a3a3,
         radius: 3.12,
         size: 0.27,
         speed: 0.3,
@@ -517,7 +517,7 @@
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
     const starMat = new THREE.PointsMaterial({
-      color: 0xc4b5fd,
+      color: 0xd4d4d4,
       size: 0.11,
       map: getParticleTexture(),
       transparent: true,
@@ -696,10 +696,10 @@
 
     const pal = themePalette(currentTheme);
 
-    const l1 = new THREE.PointLight(0x22d3ee, 2.5, 22);
+    const l1 = new THREE.PointLight(0xffffff, 2.5, 22);
     l1.position.set(4, 3, 5);
     scene.add(l1);
-    const l2 = new THREE.PointLight(0x7c3aed, 2.6, 22);
+    const l2 = new THREE.PointLight(0x737373, 2.6, 22);
     l2.position.set(-4, -3, 4);
     scene.add(l2);
 
@@ -728,7 +728,7 @@
     // Expanding shockwave ring for completion celebration
     const burstGeo = new THREE.TorusGeometry(1.6, 0.06, 12, 80);
     const burstMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0xffffff,
       transparent: true,
       opacity: 0
     });
@@ -747,7 +747,7 @@
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0x22d3ee,
+      color: 0xffffff,
       size: 0.14,
       map: getParticleTexture(),
       transparent: true,
@@ -876,10 +876,10 @@
     renderer.setSize(size, size, false);
 
     scene.add(new THREE.AmbientLight(0xd8e1ff, 0.9));
-    const key = new THREE.PointLight(0x22d3ee, 2.2, 12);
+    const key = new THREE.PointLight(0xffffff, 2.2, 12);
     key.position.set(2.5, 2.5, 3);
     scene.add(key);
-    const rim = new THREE.PointLight(0x7c3aed, 2.4, 12);
+    const rim = new THREE.PointLight(0x737373, 2.4, 12);
     rim.position.set(-2.5, -2, 2);
     scene.add(rim);
 
@@ -899,7 +899,7 @@
 
     // Expressive holographic eyes
     const eyeGeo = new THREE.SphereGeometry(0.11, 14, 14);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
     leftEye.position.set(-0.28, 0.12, 0.78);
     const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
@@ -909,7 +909,7 @@
     // Tilted halo ring
     const haloGeo = new THREE.TorusGeometry(1.16, 0.045, 10, 48);
     const haloMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0xffffff,
       transparent: true,
       opacity: 0.78
     });
@@ -933,8 +933,8 @@
       leftEye.scale.y = blink;
       rightEye.scale.y = blink;
 
-      eyeMat.color.setHex(timerIsRunning ? 0x67e8f9 : 0x22d3ee);
-      haloMat.color.setHex(timerIsRunning ? 0x67e8f9 : 0xc4b5fd);
+      eyeMat.color.setHex(timerIsRunning ? 0xd4d4d4 : 0xffffff);
+      haloMat.color.setHex(timerIsRunning ? 0xd4d4d4 : 0xd4d4d4);
 
       renderer.render(scene, camera);
     };
