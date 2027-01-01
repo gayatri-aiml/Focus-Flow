@@ -102,7 +102,24 @@
     return new Date(parts[0], parts[1] - 1, parts[2]);
   }
 
+  // Phone-size screen / touch-only input checks (used for mobile layout & wording)
+  function isPhone() {
+    return Boolean(global.matchMedia && global.matchMedia('(max-width: 640px)').matches);
+  }
+
+  function isTouch() {
+    return Boolean(global.matchMedia && global.matchMedia('(hover: none)').matches);
+  }
+
   function formatLongDate(date) {
+    if (isPhone()) {
+      return (date || new Date()).toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
     return (date || new Date()).toLocaleDateString(undefined, {
       weekday: 'long',
       month: 'long',
@@ -219,6 +236,8 @@
   }
 
   FF.utils = {
+    isPhone,
+    isTouch,
     icon,
     hydrateIcons,
     escapeHtml,

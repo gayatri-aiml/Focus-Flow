@@ -17,7 +17,8 @@
     formatRelativeTime,
     formatClock,
     getGreeting,
-    countWords
+    countWords,
+    isTouch
   } = FF.utils;
 
   const {
@@ -286,7 +287,7 @@
             <h2 class="hero-title">${escapeHtml(getGreeting(state.profile.name))}.</h2>
             <p class="hero-subtitle">
               ${pendingTasks > 0
-        ? `You have <strong>${pendingTasks}</strong> active task${pendingTasks === 1 ? '' : 's'} queued and <strong>${focusToday} min</strong> of deep focus logged today. Move your cursor to orbit your Focus Core.`
+        ? `You have <strong>${pendingTasks}</strong> active task${pendingTasks === 1 ? '' : 's'} queued and <strong>${focusToday} min</strong> of deep focus logged today.${isTouch() ? '' : ' Move your cursor to orbit your Focus Core.'}`
         : 'Every task on your list is complete! Review your notes or schedule tomorrow’s study blocks.'
       }
             </p>
@@ -313,7 +314,7 @@
             <div id="hero-3d-host" class="hero-3d-host">
               ${renderHero3DScene(completionPct, focusToday, pendingTasks)}
             </div>
-            <p class="universe-caption">Interactive Study Universe · Click orbiting planets to navigate</p>
+            <p class="universe-caption">Interactive Study Universe · ${isTouch() ? 'Tap a planet to open it' : 'Click orbiting planets to navigate'}</p>
           </div>
         </section>
 
@@ -903,7 +904,7 @@
               <div class="timer-readout">
                 <span class="timer-mode-label" id="timer-mode-label">${escapeHtml(timerSnapshot.label)}</span>
                 <strong class="timer-clock" id="timer-clock-display" aria-live="off">${formatClock(timerSnapshot.remainingSeconds)}</strong>
-                <span class="timer-status-text" id="timer-status-text">${timerSnapshot.isRunning ? 'Deep focus active' : 'Press Start or Space'}</span>
+                <span class="timer-status-text" id="timer-status-text">${timerSnapshot.isRunning ? 'Deep focus active' : isTouch() ? 'Tap Start to begin' : 'Press Start or Space'}</span>
               </div>
             </div>
 
@@ -976,7 +977,7 @@
               </div>
               <div class="session-tip glass-subtle">
                 <span class="chip-icon chip-cyan">${icon('sparkles')}</span>
-                <p>Keyboard shortcut: press <kbd>Space</kbd> while on this page to start or pause immediately.</p>
+                <p>${isTouch() ? 'Tap <strong>Start Focus</strong> to begin. Your session is saved automatically when the timer ends.' : 'Keyboard shortcut: press <kbd>Space</kbd> while on this page to start or pause immediately.'}</p>
               </div>
             </section>
           </div>
@@ -1094,7 +1095,7 @@
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">7-Day Focus Activity</h3>
-                <p class="panel-subtitle">Minutes logged per day (hover bars for details)</p>
+                <p class="panel-subtitle">Minutes logged per day ${isTouch() ? '(last 7 days)' : '(hover bars for details)'}</p>
               </div>
               <span class="stat-pill stat-pill-cyan">${weeklyMins}m total</span>
             </div>

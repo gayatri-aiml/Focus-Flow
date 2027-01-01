@@ -18,7 +18,9 @@
     getInitials,
     countWords,
     showToast,
-    playChime
+    playChime,
+    isPhone,
+    isTouch
   } = FF.utils;
 
   const {
@@ -366,7 +368,7 @@
       circleEl.setAttribute('stroke-dashoffset', (c * (1 - snapshot.progress)).toFixed(2));
     }
     if (statusEl) {
-      statusEl.textContent = snapshot.isRunning ? 'Deep focus active' : 'Press Start or Space';
+      statusEl.textContent = snapshot.isRunning ? 'Deep focus active' : isTouch() ? 'Tap Start to begin' : 'Press Start or Space';
     }
     if (toggleBtn) {
       toggleBtn.innerHTML = `${snapshot.isRunning ? icon('pause') : icon('play')}<span>${snapshot.isRunning ? 'Pause' : 'Start Focus'}</span>`;
@@ -386,20 +388,43 @@
     dom.sidebar.classList.toggle('is-open', open);
     dom.sidebarOverlay.classList.toggle('is-open', open);
     dom.mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('drawer-open', open);
   }
 
-  function navigate(viewName) {
+  function navigate(viewName, options) {
     if (!VIEW_TITLES[viewName]) return;
+    const fromHistory = Boolean(options && options.fromHistory);
     ui.view = viewName;
     setMobileSidebar(false);
     updateChrome();
     renderCurrentView();
-    if (global.location.hash !== `#${viewName}`) {
-      history.replaceState(null, '', `#${viewName}`);
+    if (!fromHistory && global.location.hash !== `#${viewName}`) {
+      // pushState lets the phone's Back button return to the previous section
+      history.pushState(null, '', `#${viewName}`);
     }
-    const main = document.getElementById('main-content');
-    if (main) main.scrollTop = 0;
+    // Always open a section from its top
+    global.scrollTo(0, 0);
   }
+
+  // On phones the note editor sits below the list, so bring it into view
+  function revealNoteEditor() {
+    if (!isPhone()) return;
+    const editor = document.querySelector('.note-editor-panel');
+    if (editor) editor.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  // Back button: close an open dialog or menu first, otherwise go to the previous section
+  global.addEventListener('popstate', () => {
+    const drawerOpen = dom.sidebar.classList.contains('is-open');
+    if (!dom.modalBackdrop.hidden || drawerOpen) {
+      if (!dom.modalBackdrop.hidden) closeModal();
+      setMobileSidebar(false);
+      history.pushState(null, '', `#${ui.view}`);
+      return;
+    }
+    const target = (global.location.hash || '').replace('#', '') || 'dashboard';
+    if (VIEW_TITLES[target] && target !== ui.view) navigate(target, { fromHistory: true });
+  });
 
   function renderCurrentView(options) {
     const skipAnim = Boolean(options && options.skipAnim);
@@ -554,6 +579,8 @@
     dom.modalTitle.textContent = title;
     dom.modalBody.innerHTML = htmlContent;
     dom.modalBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+    dom.modalBackdrop.querySelector('.modal-card').scrollTop = 0;
     hydrateIcons(dom.modalBody);
 
     if (typeof onMount === 'function') {
@@ -561,11 +588,14 @@
     }
 
     const firstInput = dom.modalBody.querySelector('input, select, textarea, button');
-    if (firstInput) firstInput.focus();
+    // On touch screens don't pop the keyboard open over a dialog that is already filled in
+    if (isTouch() && firstInput && firstInput.value) dom.modalCloseBtn.focus({ preventScroll: true });
+    else if (firstInput) firstInput.focus();
   }
 
   function closeModal() {
     dom.modalBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
     dom.modalBody.innerHTML = '';
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
@@ -828,7 +858,7 @@
         renderCurrentView();
         showToast('Task added', { type: 'success', duration: 2000 });
         const input = document.getElementById('inline-task-title');
-        if (input) input.focus();
+        if (input && !isTouch()) input.focus();
       });
     }
 
@@ -1114,7 +1144,8 @@
         };
         renderCurrentView();
         const nt = document.getElementById('note-title-input');
-        if (nt) nt.focus();
+        if (nt) nt.focus({ preventScroll: isPhone() });
+        revealNoteEditor();
         break;
       case 'select-note':
       case 'open-note':
@@ -1122,6 +1153,7 @@
         ui.notes.draft = null;
         if (ui.view !== 'notes') navigate('notes');
         else renderCurrentView();
+        revealNoteEditor();
         break;
       case 'toggle-note-pin': {
         const active = ui.notes.selectedId ? state.notes.find((n) => n.id === ui.notes.selectedId) : null;
@@ -1256,6 +1288,15 @@
     }
 
     global.addEventListener('resize', positionNavPill);
+
+    // Redraw charts at the right size when the phone is rotated
+    const phoneQuery = global.matchMedia && global.matchMedia('(max-width: 640px)');
+    if (phoneQuery && phoneQuery.addEventListener) {
+      phoneQuery.addEventListener('change', () => {
+        updateChrome();
+        if (ui.view === 'dashboard' || ui.view === 'progress') renderCurrentView({ skipAnim: true });
+      });
+    }
   }
 
   init();

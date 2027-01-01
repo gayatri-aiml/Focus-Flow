@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="description" content="FocusFlow — Plan Smart. Study Better. A modern 3D glassmorphism student productivity workspace with tasks, study planner, focus timer, progress analytics, and notes." />
   <meta name="theme-color" content="#080d1e" />
   <title>FocusFlow — Plan Smart. Study Better.</title>
@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M20 20h24v7H28v6h13v7H28v10h-8V20z' fill='white'/%3E%3Ccircle cx='44' cy='45' r='5' fill='%23080d1e' fill-opacity='0.35'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Phone & tablet layout (only affects screens up to 920px wide) -->
+  <link rel="stylesheet" href="mobile.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -197,6 +199,10 @@
     <button class="bottom-nav-item" data-nav="timer" aria-label="Timer">
       <span data-icon="timer"></span>
       <span>Focus</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="progress" aria-label="Progress">
+      <span data-icon="chart"></span>
+      <span>Progress</span>
     </button>
     <button class="bottom-nav-item" data-nav="notes" aria-label="Notes">
       <span data-icon="note"></span>
