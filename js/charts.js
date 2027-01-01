@@ -6,15 +6,17 @@
   'use strict';
 
   const FF = (global.FocusFlow = global.FocusFlow || {});
-  const { escapeHtml } = FF.utils;
+  const { escapeHtml, isPhone } = FF.utils;
 
   /**
    * Weekly Focus & Tasks Bar Chart (SVG)
    */
   function renderWeeklyBarChart(weeklyData, options) {
     const compact = Boolean(options && options.compact);
-    const width = 560;
-    const height = compact ? 190 : 240;
+    // Draw at phone width on phones so the labels stay readable instead of shrinking
+    const phone = isPhone();
+    const width = phone ? 340 : 560;
+    const height = compact ? 190 : phone ? 220 : 240;
     const padLeft = 36;
     const padRight = 16;
     const padTop = 20;

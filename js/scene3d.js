@@ -68,7 +68,9 @@
         powerPreference: 'high-performance',
         ...(options || {})
       });
-      renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2));
+      // Slightly lower 3D resolution on small screens keeps phones smooth and cool
+      const maxRatio = (global.innerWidth || 1200) <= 920 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, maxRatio));
       renderer.setClearColor(0x000000, 0);
       return renderer;
     } catch (_) {
@@ -546,7 +548,24 @@
       tooltip.hidden = true;
       canvas.style.cursor = 'default';
     };
-    const handleClick = () => {
+    const handleClick = (e) => {
+      // Touch screens have no hover, so find the planet under (or close to) the finger
+      if (!hoveredPlanet && e) {
+        const rect = canvas.getBoundingClientRect();
+        const spots = [[0, 0], [14, 0], [-14, 0], [0, 14], [0, -14], [10, 10], [-10, 10], [10, -10], [-10, -10]];
+        for (const [dx, dy] of spots) {
+          const tap = new THREE.Vector2(
+            ((e.clientX + dx - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+            -((e.clientY + dy - rect.top) / Math.max(1, rect.height)) * 2 + 1
+          );
+          raycaster.setFromCamera(tap, camera);
+          const hit = raycaster.intersectObjects(interactiveMeshes, false)[0];
+          if (hit) {
+            hoveredPlanet = hit.object;
+            break;
+          }
+        }
+      }
       if (hoveredPlanet && typeof onPlanetSelect === 'function') {
         onPlanetSelect(hoveredPlanet.userData.nav);
       }
@@ -559,7 +578,7 @@
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const w = Math.max(240, rect.width || 380);
-      const h = Math.max(240, rect.height || 305);
+      const h = Math.max(150, rect.height || 305);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
